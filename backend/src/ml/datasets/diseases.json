@@ -1,0 +1,554 @@
+[
+  {
+    "disease": "Common Cold",
+    "category": "Respiratory",
+    "department": "General Medicine",
+    "riskLevel": "low",
+    "severityScore": 2,
+
+    "primarySymptoms": [
+      "runny nose",
+      "nasal congestion",
+      "cough",
+      "sore throat",
+      "sneezing"
+    ],
+
+    "secondarySymptoms": [
+      "fatigue",
+      "headache",
+      "mild fever"
+    ],
+
+    "signatureSymptoms": ["runny nose"],
+
+    "emergencySymptoms": [],
+
+    "negativeSymptoms": [
+      "loss of taste",
+      "loss of smell",
+      "chest pain"
+    ],
+
+    "symptomCombinations": [
+      ["runny nose", "cough"],
+      ["sneezing", "nasal congestion"]
+    ],
+
+    "recommendations": [
+      "Drink warm fluids",
+      "Take rest",
+      "Use steam inhalation"
+    ]
+  },
+
+  {
+    "disease": "Flu",
+    "category": "Respiratory",
+    "department": "General Medicine",
+    "riskLevel": "medium",
+    "severityScore": 5,
+
+    "primarySymptoms": [
+      "fever",
+      "cough",
+      "body pain",
+      "fatigue"
+    ],
+
+    "secondarySymptoms": [
+      "headache",
+      "chills",
+      "sore throat",
+      "runny nose"
+    ],
+
+    "signatureSymptoms": [
+      "body pain"
+    ],
+
+    "emergencySymptoms": [
+      "difficulty breathing"
+    ],
+
+    "negativeSymptoms": [
+      "loss of taste",
+      "loss of smell"
+    ],
+
+    "symptomCombinations": [
+      ["fever", "body pain"],
+      ["fever", "chills"]
+    ],
+
+    "recommendations": [
+      "Stay hydrated",
+      "Take rest",
+      "Consult doctor if symptoms worsen"
+    ]
+  },
+
+  {
+    "disease": "COVID-19",
+    "category": "Respiratory",
+    "department": "Pulmonology",
+    "riskLevel": "high",
+    "severityScore": 8,
+
+    "primarySymptoms": [
+      "fever",
+      "cough",
+      "fatigue",
+      "shortness of breath"
+    ],
+
+    "secondarySymptoms": [
+      "headache",
+      "body pain",
+      "sore throat",
+      "nasal congestion"
+    ],
+
+    "signatureSymptoms": [
+      "loss of taste",
+      "loss of smell"
+    ],
+
+    "emergencySymptoms": [
+      "difficulty breathing",
+      "chest pain"
+    ],
+
+    "negativeSymptoms": [],
+
+    "symptomCombinations": [
+      ["fever", "loss of taste"],
+      ["fever", "loss of smell"],
+      ["cough", "shortness of breath"]
+    ],
+
+    "recommendations": [
+      "Stay isolated",
+      "Monitor oxygen levels",
+      "Seek emergency care if breathing worsens"
+    ]
+  },
+
+  {
+    "disease": "Pneumonia",
+    "category": "Respiratory",
+    "department": "Pulmonology",
+    "riskLevel": "high",
+    "severityScore": 9,
+
+    "primarySymptoms": [
+      "fever",
+      "cough",
+      "shortness of breath",
+      "chest pain"
+    ],
+
+    "secondarySymptoms": [
+      "fatigue",
+      "body pain",
+      "chills"
+    ],
+
+    "signatureSymptoms": [
+      "green mucus",
+      "yellow mucus"
+    ],
+
+    "emergencySymptoms": [
+      "difficulty breathing"
+    ],
+
+    "negativeSymptoms": [],
+
+    "symptomCombinations": [
+      ["fever", "chest pain"],
+      ["cough", "shortness of breath"]
+    ],
+
+    "recommendations": [
+      "Seek immediate medical attention",
+      "Take prescribed medication"
+    ]
+  },
+
+  {
+    "disease": "Bronchitis",
+    "category": "Respiratory",
+    "department": "Pulmonology",
+    "riskLevel": "medium",
+    "severityScore": 5,
+
+    "primarySymptoms": [
+      "persistent cough",
+      "cough",
+      "fatigue"
+    ],
+
+    "secondarySymptoms": [
+      "body pain",
+      "chest pain",
+      "wheezing"
+    ],
+
+    "signatureSymptoms": [
+      "persistent cough"
+    ],
+
+    "emergencySymptoms": [
+      "difficulty breathing"
+    ],
+
+    "negativeSymptoms": [
+      "loss of taste"
+    ],
+
+    "symptomCombinations": [
+      ["persistent cough", "wheezing"]
+    ],
+
+    "recommendations": [
+      "Avoid smoking",
+      "Drink warm fluids",
+      "Consult doctor if symptoms persist"
+    ]
+  },
+
+  {
+    "disease": "Sinusitis",
+    "category": "ENT",
+    "department": "ENT",
+    "riskLevel": "medium",
+    "severityScore": 4,
+
+    "primarySymptoms": [
+      "facial pain",
+      "nasal congestion",
+      "headache"
+    ],
+
+    "secondarySymptoms": [
+      "runny nose",
+      "fever",
+      "sinus pressure"
+    ],
+
+    "signatureSymptoms": [
+      "facial pain"
+    ],
+
+    "emergencySymptoms": [],
+
+    "negativeSymptoms": [
+      "loss of taste"
+    ],
+
+    "symptomCombinations": [
+      ["facial pain", "nasal congestion"],
+      ["headache", "sinus pressure"]
+    ],
+
+    "recommendations": [
+      "Steam inhalation",
+      "Drink warm fluids",
+      "Consult ENT specialist"
+    ]
+  },
+
+  {
+    "disease": "Migraine",
+    "category": "Neurological",
+    "department": "Neurology",
+    "riskLevel": "medium",
+    "severityScore": 5,
+
+    "primarySymptoms": [
+      "headache"
+    ],
+
+    "secondarySymptoms": [
+      "nausea",
+      "vomiting",
+      "dizziness"
+    ],
+
+    "signatureSymptoms": [
+      "sensitivity to light",
+      "blurred vision"
+    ],
+
+    "emergencySymptoms": [],
+
+    "negativeSymptoms": [
+      "fever",
+      "cough"
+    ],
+
+    "symptomCombinations": [
+      ["headache", "sensitivity to light"],
+      ["headache", "blurred vision"]
+    ],
+
+    "recommendations": [
+      "Rest in dark room",
+      "Avoid loud sounds",
+      "Consult neurologist if severe"
+    ]
+  },
+
+  {
+    "disease": "Dengue",
+    "category": "Infectious Disease",
+    "department": "Infectious Disease",
+    "riskLevel": "high",
+    "severityScore": 8,
+
+    "primarySymptoms": [
+      "fever",
+      "joint pain",
+      "body pain"
+    ],
+
+    "secondarySymptoms": [
+      "fatigue",
+      "vomiting",
+      "headache"
+    ],
+
+    "signatureSymptoms": [
+      "skin rash",
+      "red spots"
+    ],
+
+    "emergencySymptoms": [
+      "bleeding"
+    ],
+
+    "negativeSymptoms": [
+      "loss of taste"
+    ],
+
+    "symptomCombinations": [
+      ["fever", "joint pain"],
+      ["fever", "skin rash"]
+    ],
+
+    "recommendations": [
+      "Drink fluids",
+      "Monitor platelet count",
+      "Consult doctor immediately"
+    ]
+  },
+
+  {
+    "disease": "Malaria",
+    "category": "Infectious Disease",
+    "department": "Infectious Disease",
+    "riskLevel": "high",
+    "severityScore": 8,
+
+    "primarySymptoms": [
+      "fever",
+      "chills",
+      "fatigue"
+    ],
+
+    "secondarySymptoms": [
+      "vomiting",
+      "headache",
+      "body pain"
+    ],
+
+    "signatureSymptoms": [
+      "night sweats",
+      "excessive sweating"
+    ],
+
+    "emergencySymptoms": [
+      "loss of consciousness"
+    ],
+
+    "negativeSymptoms": [
+      "loss of taste"
+    ],
+
+    "symptomCombinations": [
+      ["fever", "chills"],
+      ["fever", "night sweats"]
+    ],
+
+    "recommendations": [
+      "Consult doctor immediately",
+      "Take prescribed medication"
+    ]
+  },
+
+  {
+    "disease": "Food Poisoning",
+    "category": "Gastroenterology",
+    "department": "Gastroenterology",
+    "riskLevel": "medium",
+    "severityScore": 5,
+
+    "primarySymptoms": [
+      "vomiting",
+      "diarrhea",
+      "abdominal pain"
+    ],
+
+    "secondarySymptoms": [
+      "nausea",
+      "dehydration",
+      "stomach cramps"
+    ],
+
+    "signatureSymptoms": [
+      "stomach cramps"
+    ],
+
+    "emergencySymptoms": [
+      "blood vomiting"
+    ],
+
+    "negativeSymptoms": [
+      "cough",
+      "loss of taste"
+    ],
+
+    "symptomCombinations": [
+      ["vomiting", "diarrhea"],
+      ["abdominal pain", "stomach cramps"]
+    ],
+
+    "recommendations": [
+      "Drink fluids",
+      "Avoid outside food",
+      "Consult doctor if severe"
+    ]
+  },
+
+  {
+    "disease": "Appendicitis",
+    "category": "Surgical",
+    "department": "General Surgery",
+    "riskLevel": "high",
+    "severityScore": 9,
+
+    "primarySymptoms": [
+      "abdominal pain",
+      "vomiting"
+    ],
+
+    "secondarySymptoms": [
+      "nausea",
+      "fever"
+    ],
+
+    "signatureSymptoms": [
+      "abdominal pain"
+    ],
+
+    "emergencySymptoms": [
+      "abdominal pain"
+    ],
+
+    "negativeSymptoms": [
+      "cough",
+      "runny nose"
+    ],
+
+    "symptomCombinations": [
+      ["abdominal pain", "vomiting"],
+      ["abdominal pain", "fever"]
+    ],
+
+    "recommendations": [
+      "Seek immediate medical attention",
+      "Avoid self-medication"
+    ]
+  },
+
+  {
+    "disease": "Acidity",
+    "category": "Gastroenterology",
+    "department": "Gastroenterology",
+    "riskLevel": "low",
+    "severityScore": 3,
+
+    "primarySymptoms": [
+      "chest burning",
+      "abdominal pain"
+    ],
+
+    "secondarySymptoms": [
+      "bloating",
+      "nausea"
+    ],
+
+    "signatureSymptoms": [
+      "chest burning"
+    ],
+
+    "emergencySymptoms": [],
+
+    "negativeSymptoms": [
+      "fever",
+      "cough"
+    ],
+
+    "symptomCombinations": [
+      ["chest burning", "bloating"]
+    ],
+
+    "recommendations": [
+      "Avoid spicy food",
+      "Eat smaller meals",
+      "Drink water regularly"
+    ]
+  },
+
+  {
+    "disease": "Stress",
+    "category": "Psychological",
+    "department": "Psychology",
+    "riskLevel": "low",
+    "severityScore": 3,
+
+    "primarySymptoms": [
+      "anxiety",
+      "sleep disturbance"
+    ],
+
+    "secondarySymptoms": [
+      "fatigue",
+      "headache",
+      "mood swings"
+    ],
+
+    "signatureSymptoms": [
+      "panic attacks"
+    ],
+
+    "emergencySymptoms": [],
+
+    "negativeSymptoms": [
+      "fever",
+      "vomiting"
+    ],
+
+    "symptomCombinations": [
+      ["anxiety", "sleep disturbance"],
+      ["panic attacks", "fatigue"]
+    ],
+
+    "recommendations": [
+      "Practice relaxation techniques",
+      "Maintain proper sleep",
+      "Reduce workload"
+    ]
+  }
+]
