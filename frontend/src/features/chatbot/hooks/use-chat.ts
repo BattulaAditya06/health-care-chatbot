@@ -52,11 +52,8 @@ export function useChat() {
   // =====================
 
   const [
-
     loading,
-
     setLoading
-
   ] = useState(false);
 
   // =====================
@@ -64,13 +61,9 @@ export function useChat() {
   // =====================
 
   const {
-
     addMessage,
-
     messages,
-
     setMessages
-
   } = useChatStore();
 
   // =====================
@@ -78,9 +71,7 @@ export function useChat() {
   // =====================
 
   const {
-
     setEmergencyData
-
   } = useEmergencyStore();
 
   // =====================
@@ -88,13 +79,9 @@ export function useChat() {
   // =====================
 
   const {
-
     setAnalysisResult,
-
     addReasoning,
-
     clearReasoning
-
   } = useDiagnosticStore();
 
   // =====================
@@ -102,18 +89,14 @@ export function useChat() {
   // =====================
 
   const addHistory =
-
     useHistoryStore(
-
       (state) =>
-
         state.addHistory
-
     );
 
-  // =====================
+  // =========================
   // LOAD CHAT HISTORY
-  // =====================
+  // =========================
 
   useEffect(() => {
 
@@ -128,17 +111,12 @@ export function useChat() {
           const formattedMessages =
 
             response.map(
-
               (
                 message: {
-
                   content: string;
-
                   [key: string]:
                     unknown;
-
                 }
-
               ) => {
 
                 let parsedContent:
@@ -148,7 +126,6 @@ export function useChat() {
                 try {
 
                   parsedContent =
-
                     JSON.parse(
                       message.content
                     );
@@ -170,7 +147,6 @@ export function useChat() {
                 };
 
               }
-
             );
 
           setMessages(
@@ -179,7 +155,10 @@ export function useChat() {
 
         } catch (error) {
 
-          console.log(error);
+          console.error(
+            "LOAD CHAT HISTORY ERROR:",
+            error
+          );
 
         }
 
@@ -189,9 +168,9 @@ export function useChat() {
 
   }, [setMessages]);
 
-  // =====================
+  // =========================
   // SEND MESSAGE
-  // =====================
+  // =========================
 
   const sendMessage =
     async (
@@ -237,14 +216,11 @@ export function useChat() {
         );
 
         await new Promise(
-
           (resolve) =>
-
             setTimeout(
               resolve,
               500
             )
-
         );
 
         addReasoning(
@@ -252,14 +228,11 @@ export function useChat() {
         );
 
         await new Promise(
-
           (resolve) =>
-
             setTimeout(
               resolve,
               500
             )
-
         );
 
         addReasoning(
@@ -267,14 +240,11 @@ export function useChat() {
         );
 
         await new Promise(
-
           (resolve) =>
-
             setTimeout(
               resolve,
               500
             )
-
         );
 
         addReasoning(
@@ -287,12 +257,11 @@ export function useChat() {
 
         const response:
           ChatResponse =
+            await sendChatMessage({
 
-          await sendChatMessage({
+              message
 
-            message
-
-          });
+            });
 
         console.log(
           "API RESPONSE:",
@@ -302,20 +271,78 @@ export function useChat() {
         const apiData =
           response;
 
-        // =====================
-        // SAVE TO HISTORY
-        // =====================
+        // =========================
+        // EMERGENCY DATA
+        // =========================
+
+        /*
+         * Backend returns:
+         *
+         * emergency: true/false
+         *
+         * analysis.emergency:
+         * {
+         *   emergency,
+         *   priority,
+         *   matchedSymptoms,
+         *   matchedKeywords,
+         *   action
+         * }
+         *
+         * Therefore we must NOT use:
+         *
+         * apiData.emergency.isEmergency
+         */
+
+        const isEmergency =
+          Boolean(
+            apiData.emergency
+          );
+
+        const emergencyDetails =
+          apiData.analysis
+            ?.emergency;
+
+        console.log(
+          "IS EMERGENCY:",
+          isEmergency
+        );
+
+        console.log(
+          "EMERGENCY DETAILS:",
+          emergencyDetails
+        );
+
+        // =========================
+        // UPDATE EMERGENCY STORE
+        // =========================
 
         if (
+          emergencyDetails
+        ) {
 
-          apiData
-            .possibleDiseases
-            ?.length > 0
+          setEmergencyData(
+            emergencyDetails
+          );
 
+        }
+
+        // =========================
+        // SAVE TO HISTORY
+        // =========================
+
+        /*
+         * Only save a diagnosis when
+         * the backend actually produced
+         * a disease prediction.
+         */
+
+        if (
+          apiData.possibleDiseases &&
+          apiData.possibleDiseases.length > 0
         ) {
 
           const topDisease =
-
             apiData
               .possibleDiseases[0];
 
@@ -328,7 +355,7 @@ export function useChat() {
               topDisease.disease,
 
             symptoms:
-              apiData.enteredSymptoms,
+              apiData.enteredSymptoms || [],
 
             confidence:
               topDisease.confidence,
@@ -344,9 +371,9 @@ export function useChat() {
 
         }
 
-        // =====================
+        // =========================
         // ASSISTANT MESSAGE
-        // =====================
+        // =========================
 
         addMessage({
 
@@ -364,50 +391,53 @@ export function useChat() {
 
         });
 
-        // =====================
+        // =========================
         // UPDATE ANALYSIS STORE
-        // =====================
+        // =========================
 
         setAnalysisResult(
           apiData
         );
 
-        // =====================
-        // UPDATE EMERGENCY STORE
-        // =====================
+        // =========================
+        // EMERGENCY REDIRECT
+        // =========================
 
         if (
-
-          apiData.emergency
-
+          isEmergency
         ) {
 
-         setEmergencyData(
-  apiData.emergency
-);
-
-        }
-
-        // =====================
-        // AUTO REDIRECT
-        // =====================
-
-        if (
-
-          apiData.emergency
-            ?.isEmergency
-
-        ) {
+          console.log(
+            "EMERGENCY DETECTED - REDIRECTING"
+          );
 
           router.push(
             "/emergency"
           );
 
+          return;
+
         }
 
-        // =====================
+        // =========================
+        // FOLLOW-UP RESPONSE
+        // =========================
+
+        if (
+          apiData.followUpQuestions &&
+          apiData.followUpQuestions.length > 0
+        ) {
+
+          console.log(
+            "FOLLOW-UP QUESTIONS:",
+            apiData.followUpQuestions
+          );
+
+        }
+
+        // =========================
         // FINAL REASONING
-        // =====================
+        // =========================
 
         addReasoning(
           "Disease confidence recalculated"
@@ -423,7 +453,10 @@ export function useChat() {
 
       } catch (error) {
 
-        console.error(error);
+        console.error(
+          "CHAT ERROR:",
+          error
+        );
 
         addMessage({
 
@@ -449,9 +482,9 @@ export function useChat() {
 
     };
 
-  // =====================
+  // =========================
   // RETURN
-  // =====================
+  // =========================
 
   return {
 
