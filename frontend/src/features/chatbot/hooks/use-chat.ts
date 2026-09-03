@@ -56,6 +56,11 @@ export function useChat() {
     setLoading
   ] = useState(false);
 
+const [
+  conversationSymptoms,
+  setConversationSymptoms
+] = useState<string[]>([]);
+
   // =====================
   // CHAT STORE
   // =====================
@@ -259,8 +264,9 @@ export function useChat() {
           ChatResponse =
             await sendChatMessage({
 
-              message
-
+              message,
+              previousSymptoms:
+      conversationSymptoms
             });
 
         console.log(
@@ -270,6 +276,19 @@ export function useChat() {
 
         const apiData =
           response;
+
+        const newSymptoms =
+  apiData.enteredSymptoms || [];
+
+setConversationSymptoms(
+  (previous) =>
+    Array.from(
+      new Set([
+        ...previous,
+        ...newSymptoms
+      ])
+    )
+);
 
         // =========================
         // EMERGENCY DATA
