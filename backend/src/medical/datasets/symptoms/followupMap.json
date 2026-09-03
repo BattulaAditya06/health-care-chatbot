@@ -1,0 +1,15 @@
+{
+  "headache": [
+    "Do you have nausea?",
+    "Do you have dizziness?",
+    "Are you sensitive to light?",
+    "How long has the headache lasted?"
+  ],
+
+  "chest pain": [
+    "Is the pain severe?",
+    "Does the pain spread to your arm?",
+    "Do you have breathing difficulty?",
+    "When did it begin?"
+  ]
+}

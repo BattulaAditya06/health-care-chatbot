@@ -1,0 +1,21 @@
+{
+  "Neurology": [
+    "headache",
+    "dizziness",
+    "seizure",
+    "migraine",
+    "weakness"
+  ],
+
+  "Cardiology": [
+    "chest pain",
+    "palpitations",
+    "left arm pain"
+  ],
+
+  "Pulmonology": [
+    "cough",
+    "breathing difficulty",
+    "shortness of breath"
+  ]
+}

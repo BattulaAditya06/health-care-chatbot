@@ -5,6 +5,7 @@ export const sendChatMessage =
 async (
   data: {
     message: string;
+    previousSymptoms?: string[];
   }
 ) => {
 

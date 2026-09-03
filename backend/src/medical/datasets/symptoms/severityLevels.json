@@ -1,0 +1,20 @@
+{
+  "low": [
+    "itching",
+    "runny nose",
+    "sneezing"
+  ],
+
+  "medium": [
+    "headache",
+    "fever",
+    "vomiting"
+  ],
+
+  "high": [
+    "chest pain",
+    "difficulty breathing",
+    "loss of vision",
+    "seizure"
+  ]
+}
